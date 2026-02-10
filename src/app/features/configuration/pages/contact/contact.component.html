@@ -1,0 +1,237 @@
+@if (showAlert) {
+@if (!isError) {
+<div class="alert alert-success" role="alert">
+    <i class="uil uil-check-circle fs-5 align-middle me-1"></i>
+    <strong>Succès ! </strong><span>{{alertMsg}}</span>
+</div>
+} @else {
+<div class="alert alert-danger" role="alert">
+    <i class="uil uil-times-circle fs-5 align-middle me-1"></i>
+    <strong>Erreur ! </strong><span>{{alertMsg}}</span>
+</div>
+}
+}
+<h2><strong>Contacts</strong></h2>
+<form [formGroup]="contactForm" (ngSubmit)="submitContactForm()">
+    <div class="card">
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="email">Email</label>
+                    <input name="email" type="email" class="form-control" formControlName="email">
+                    @if (contactForm.get('email')?.invalid && (contactForm.get('email')?.dirty ||
+                    contactForm.get('email')?.touched)) {
+                    @if (contactForm.get('email')?.hasError('required')) {
+                    <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+                    }
+                    @if (contactForm.get('email')?.hasError('email')) {
+                    <span class="text-danger text-small">Format email incorrect.</span>
+                    }
+                    }
+                </div>
+                <div class="col-md-6">
+                    <label for="telephone">Téléphone</label>
+                    <input name="telephone" type="tel" class="form-control" formControlName="telephone">
+                    @if (contactForm.get('telephone')?.invalid && (contactForm.get('telephone')?.dirty ||
+                    contactForm.get('telephone')?.touched)) {
+                    @if (contactForm.get('telephone')?.hasError('required')) {
+                    <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+                    }
+                    @if (contactForm.get('telephone')?.hasError('minlength')) {
+                    <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+                    }
+                    @if (contactForm.get('telephone')?.hasError('maxlength')) {
+                    <span class="text-danger text-small">Longueur des caractères supérieur à 250.</span>
+                    }
+                    }
+                </div>
+                
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="slogan">Slogan</label>
+                <input name="slogan" type="text" class="form-control" formControlName="slogan">
+                @if (contactForm.get('slogan')?.invalid && (contactForm.get('slogan')?.dirty ||
+                contactForm.get('slogan')?.touched)) {
+                @if (contactForm.get('slogan')?.hasError('required')) {
+                <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+                }
+                @if (contactForm.get('slogan')?.hasError('minlength')) {
+                <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+                }
+                @if (contactForm.get('slogan')?.hasError('maxlength')) {
+                <span class="text-danger text-small">Longueur des caractères supérieur à 250.</span>
+                }
+                }
+                </div>
+
+                <div class="col-md-6">
+                    <label for="fix">Fix</label>
+                <input name="fix" type="tel" class="form-control" formControlName="fix">
+                @if (contactForm.get('fix')?.invalid && (contactForm.get('fix')?.dirty ||
+                contactForm.get('fix')?.touched)) {
+                @if (contactForm.get('fix')?.hasError('required')) {
+                <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+                }
+                @if (contactForm.get('adresse')?.hasError('minlength')) {
+                <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+                }
+                @if (contactForm.get('fix')?.hasError('maxlength')) {
+                <span class="text-danger text-small">Longueur des caractères supérieur à 250.</span>
+                }
+                }
+                </div>
+                
+            </div>
+
+                        <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="adresse">Adresse</label>
+                <input name="adresse" type="text" class="form-control" formControlName="adresse">
+                @if (contactForm.get('adresse')?.invalid && (contactForm.get('adresse')?.dirty ||
+                contactForm.get('adresse')?.touched)) {
+                @if (contactForm.get('adresse')?.hasError('required')) {
+                <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+                }
+                @if (contactForm.get('adresse')?.hasError('minlength')) {
+                <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+                }
+                @if (contactForm.get('adresse')?.hasError('maxlength')) {
+                <span class="text-danger text-small">Longueur des caractères supérieur à 250.</span>
+                }
+                }
+                </div>
+
+                <div class="col-md-6">
+                    <label for="description">Description Slogan</label>
+                <input name="description" type="text" class="form-control" formControlName="description">
+                @if (contactForm.get('description')?.invalid && (contactForm.get('description')?.dirty ||
+                contactForm.get('description')?.touched)) {
+                @if (contactForm.get('description')?.hasError('required')) {
+                <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+                }
+                @if (contactForm.get('description')?.hasError('minlength')) {
+                <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+                }
+                @if (contactForm.get('description')?.hasError('maxlength')) {
+                <span class="text-danger text-small">Longueur des caractères supérieur à 250.</span>
+                }
+                }
+                </div>
+                
+            </div>
+            <div class="mb-3">
+                <label for="propos">A propos de nous</label>
+                <textarea name="propos" rows="6" class="form-control" formControlName="propos"></textarea>
+                @if (contactForm.get('propos')?.invalid && (contactForm.get('propos')?.dirty ||
+                contactForm.get('propos')?.touched)) {
+                @if (contactForm.get('propos')?.hasError('required')) {
+                <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+                }
+                @if (contactForm.get('propos')?.hasError('minlength')) {
+                <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+                }
+                }
+            </div>
+            <button type="submit" class="btn btn-soft-primary me-3"
+                [disabled]="!contactForm.valid || !this.contactForm.dirty">Modifier</button>
+            @if (this.contactForm.dirty) {
+            <button type="button" class="btn btn-soft-primary" (click)="resetContactForm()">Annuler</button>
+            }
+        </div>
+    </div>
+    <h2 class="mt-3">Réseaux sociaux</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form [formGroup]="socialForm" (ngSubmit)="submitSocialForm()">
+                <div class="row g-2 g-lg-4 align-items-center">
+                    <div class="col-md-4">
+                        <label for="icon" class="col-form-label">Icon</label>
+                        <select id="icon" class="form-select form-control" formControlName="icon">
+                            <option value='' slected>---selectionnez un icone---</option>
+                            <option value="facebook-f">Facebook</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="twitter">Twitter</option>
+                            <option value="linkedin-alt">Linkedin</option>
+                        </select>
+                        @if (socialForm.get('icon')?.invalid && (socialForm.get('icon')?.dirty ||
+                        socialForm.get('icon')?.touched)) {
+                        @if (socialForm.get('icon')?.hasError('required')) {
+                        <span class="text-danger text-small">Veuillez sélectionner une icon.</span>
+                        }
+                        }
+                    </div>
+                    <div class="col-md-6">
+                        <label class="col-form-label">Lien</label>
+                        <div class="input-group">
+                            <input type="url" id="lienicon" class="form-control" formControlName="lien"
+                                aria-describedby="button-cancel">
+                            <button class="btn btn-secondary border-0 btn-sm px-2" type="button" id="button-cancel"
+                                (click)="resetSocialForm()"><i class="uil uil-times fs-5 align-middle"></i></button>
+                        </div>
+                        @if (socialForm.get('lien')?.invalid && (socialForm.get('lien')?.dirty ||
+                        socialForm.get('lien')?.touched)) {
+                        @if (socialForm.get('lien')?.hasError('required')) {
+                        <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+                        }
+                        @if (socialForm.get('lien')?.hasError('minlength')) {
+                        <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+                        }
+                        @if (socialForm.get('lien')?.hasError('maxlength')) {
+                        <span class="text-danger text-small">Longueur des caractères supérieur à 250.</span>
+                        }
+                        }
+                    </div>
+                    <div class="col-md-1">
+                        <br>
+                        <button type="submit" class="btn btn-soft-primary mt-3"
+                            [disabled]="!socialForm.valid">Ajouter</button>
+                    </div>
+
+                    @for (rs of reseauSocialList; track rs.id) {
+                    <div class="d-flex justify-content-between border-top border-bottom py-3 align-items-center">
+                        <div>
+                            @switch (rs.icon) {
+                            @case ('facebook-f') {
+                            <a class="btn btn-primary me-2 border-0" style="background-color: #3b5998;" href="{{rs.url}}"
+                                role="button"><i class="uil uil-facebook-f"></i></a>
+                            }
+                            @case ('instagram') {
+                            <a class="btn btn-primary me-2 border-0" style="background-color: #ac2bac;" href="{{rs.url}}"
+                                role="button"><i class="uil uil-instagram"></i></a>
+                            }
+                            @case ('Twitter') {
+                            <a class="btn btn-primary me-2 border-0" style="background-color: #55acee;" href="{{rs.url}}"
+                                role="button"><i class="uil uil-twitter"></i></a>
+                            }
+                            @case ('linkedin-alt') {
+                            <a class="btn btn-primary me-2 border-0" style="background-color: #0082ca;" href="{{rs.url}}"
+                                role="button"><i class="uil uil-linkedin-alt"></i></a>
+                            }
+                            @default {
+                            <a class="btn btn-primary me-2 border-0" style="background-color: #000;" href="{{rs.url}}"
+                                role="button"><i class="uil uil-globe"></i></a>
+                            }
+                            }
+                            <span class="fw-bold m-0">{{rs.url}}</span>
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-warning"
+                                [disabled]="rs.id == reseauSocialToEdit?.id" (click)="selectReseauSocialToEdit(rs)"><i
+                                    class="ti ti-pencil mb-0"></i></button>
+                            <button type="button" class="btn btn-sm btn-danger"
+                                [disabled]="rs.id == reseauSocialToEdit?.id" (click)="deleteReseauSocial(rs.id!)"><i
+                                    class="ti ti-trash mb-0"></i></button>
+                        </div>
+                    </div>
+                    }@empty {
+                    <div style="margin-top: 50px;">
+                        <p class="text-center mt-10">Aucun réseau social trouvée<br>Veuillez en ajouté un !!!</p>
+                    </div>
+                    }
+                </div>
+            </form>
+        </div>
+    </div>
+</form>

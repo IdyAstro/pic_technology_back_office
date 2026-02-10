@@ -1,0 +1,268 @@
+<div class="container-fluid">
+    <div class="layout-specing">
+        <div class="d-flex align-items-center justify-content-between">
+            <div>
+                <h6 class="text-muted mb-1">Bienvenue {{currentAdmin().prenom }} {{currentAdmin().nom }} !</h6>
+                <h5 class="mb-0">Dashboard</h5>
+            </div>
+        </div>
+
+        <div class="row ">
+            <div class="col mt-4">
+                <div class="card text-white myCard">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 d-flex flex-column">
+                                <span>Services</span>
+                                <p class="fs-1 fw-bold">{{totalServices}}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-end">
+                                    <i style="font-size: 100px;" class="ti ti-settings mb-0 text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!--end col-->
+            <div class="col mt-4">
+                <div class="card text-white myCard">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 d-flex flex-column">
+                                <span>Produits</span>
+                                <p class="fs-1 fw-bold">{{totalProduits}}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-end">
+                                    <i style="font-size: 100px;" class="ti ti-package mb-0 text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!--end col-->
+            <div class="col mt-4">
+                <div class="card text-white myCard">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-6 d-flex flex-column">
+                                <span>Experiences</span>
+                                <p class="fs-1 fw-bold">{{totalExperience}}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-end">
+                                    <i style="font-size: 100px;" class="ti ti-star mb-0 text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!--end col-->
+        </div><!--end row-->
+
+        <div class="row ">
+            <div class="col-md-8 mt-4">
+                <div class="card">
+                    <div class="card-header bg-white d-flex justify-content-between">
+                        <span>Les services recents</span>
+                        <!-- <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill">Ajouter <i
+                                class="ti ti-plus mb-0"></i></button> -->
+                    </div>
+                    <div class="card-body">
+                        @if(recentServicesList.length > 0){
+                        <div class="table-responsive">
+                            <table class="table table-center table-striped">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">Nom</th>
+                                        <th scope="col">Categorie</th>
+                                        <th scope="col">Volet</th>
+                                        <!-- <th scope="col" class="text-end">Action</th> -->
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (recentServices of recentServicesList; track recentServices.id; let index =
+                                    $index){
+                                    <tr>
+                                        <th scope="row">{{index + 1}}</th>
+                                        <td>{{recentServices.nom}}</td>
+                                        <td>{{recentServices.categorie?.titre}}</td>
+                                        <td>{{recentServices.categorie?.volet?.titre}}</td>
+                                        <!-- <td class="d-flex justify-content-end">
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-warning"><i
+                                                        class="ti ti-pencil mb-0"></i></button>
+                                                <button type="button" class="btn btn-sm btn-danger"><i
+                                                        class="ti ti-trash mb-0"></i></button>
+                                            </div>
+                                        </td> -->
+                                    </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        }@else {
+                        <p class="text-center">Aucun service trouvé</p>
+                        }
+                    </div>
+                </div>
+            </div><!--end col-->
+            <div class="col-md-4 mt-4">
+                <div class="card">
+                    <div class="card-header bg-white d-flex justify-content-between">
+                        <span>Stats service</span>
+                        <!-- <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill">Ajouter <i
+                                class="ti ti-plus mb-0"></i></button> -->
+                    </div>
+                    <div class="card-body">
+                        <div id="serviceChart"></div>
+                    </div>
+                </div>
+            </div><!--end col-->
+        </div><!--end row-->
+
+        <div class="row ">
+            <!-- <div class="col mt-4">
+                <div class="card">
+                    <div class="card-header bg-white d-flex justify-content-between">
+                        <span>Les services recent</span>
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill">Ajouter <i
+                                class="ti ti-plus mb-0"></i></button>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Titre</th>
+                                    <th scope="col" class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Mark</td>
+                                    <td class="d-flex justify-content-end">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-sm btn-warning"><i
+                                                    class="ti ti-pencil mb-0"></i></button>
+                                            <button type="button" class="btn btn-sm btn-danger"><i
+                                                    class="ti ti-trash mb-0"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Jacob</td>
+                                    <td class="d-flex justify-content-end">
+                                        <div class="btn-group rounded">
+                                            <button type="button" class="btn btn-sm btn-warning"><i
+                                                    class="ti ti-pencil mb-0"></i></button>
+                                            <button type="button" class="btn btn-sm btn-danger"><i
+                                                    class="ti ti-trash mb-0"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">3</th>
+                                    <td>Larry the Bird</td>
+                                    <td class="d-flex justify-content-end">
+                                        <div class="btn-group rounded">
+                                            <button type="button" class="btn btn-sm btn-warning"><i
+                                                    class="ti ti-pencil mb-0"></i></button>
+                                            <button type="button" class="btn btn-sm btn-danger"><i
+                                                    class="ti ti-trash mb-0"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div -->
+            <div class="col mt-4">
+                <div class="card">
+                    <div class="card-header bg-white d-flex justify-content-between">
+                        <span>Les produits recent</span>
+                        <!-- <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill">Ajouter <i
+                                class="ti ti-plus mb-0"></i></button> -->
+                    </div>
+                    <div class="card-body">
+                        @if(recentProduitsList.length > 0){
+                        <div class="table-responsive">
+                            <table class="table table-center table-striped">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">photo</th>
+                                        <th scope="col">Nom</th>
+                                        <!-- <th scope="col" class="text-end">Action</th> -->
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (recentProduits of recentProduitsList; track recentProduits.id){
+                                    <tr>
+                                        <!-- <th scope="row">1</th> -->
+                                        <td><img src="{{imgUrl}}{{recentProduits.photoUrl}}"
+                                                class="avatar avatar-ex-small rounded" alt=""></td>
+                                        <td>{{recentProduits.nom}}</td>
+                                        <!-- <td class="d-flex justify-content-end">
+                                            <div class="btn-group">
+                                                <button type="button" class="btn btn-sm btn-warning"><i
+                                                        class="ti ti-pencil mb-0"></i></button>
+                                                <button type="button" class="btn btn-sm btn-danger"><i
+                                                        class="ti ti-trash mb-0"></i></button>
+                                            </div>
+                                        </td> -->
+                                    </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        }
+                    </div>
+                </div>
+            </div><!--end col-->
+            <div class="col mt-4">
+                <div class="card">
+                    <div class="card-header bg-white d-flex justify-content-between">
+                        <span>Les expériences recente</span>
+                        <!-- <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill">Ajouter <i
+                                class="ti ti-plus mb-0"></i></button> -->
+                    </div>
+                    <div class="card-body">
+                        @if(recentProduitsList.length > 0){
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Titre</th>
+                                    <!-- <th scope="col" class="text-end">Action</th> -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (recentexperience of recentExperienceList; track recentexperience.id; let index =
+                                $index){
+                                <tr>
+                                    <th scope="row">{{index + 1}}</th>
+                                    <td>{{recentexperience.titre}}</td>
+                                    <!-- <td class="d-flex justify-content-end">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-sm btn-warning"><i
+                                                    class="ti ti-pencil mb-0"></i></button>
+                                            <button type="button" class="btn btn-sm btn-danger"><i
+                                                    class="ti ti-trash mb-0"></i></button>
+                                        </div>
+                                    </td> -->
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                        }
+                    </div>
+                </div>
+            </div><!--end col-->
+        </div><!--end row-->
+    </div>
+</div>

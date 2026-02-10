@@ -1,0 +1,48 @@
+@if (showAlert) {
+@if (isAttemp) {
+<div class="alert bg-soft-warning fw-medium" role="alert">
+    <i class="uil uil-exclamation-triangle fs-5 align-middle me-1"></i>
+    {{alertMsg}}
+</div>
+}@else {
+<div class="alert alert-danger" role="alert">
+    <i class="uil uil-times-circle fs-5 align-middle me-1"></i>
+    <strong>Erreur ! </strong><span>{{alertMsg}}</span>
+</div>
+}
+}
+<form [formGroup]="experienceForm" (ngSubmit)="submitForm()">
+    <div class="mb-3">
+        <label for="nomexperience" class="form-label">Titre</label>
+        <input type="text" id="nomexperience" class="form-control" formControlName="titre">
+        @if (experienceForm.get('titre')?.invalid && (experienceForm.get('titre')?.dirty ||
+        experienceForm.get('titre')?.touched)) {
+        @if (experienceForm.get('titre')?.hasError('required')) {
+        <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+        }
+        @if (experienceForm.get('titre')?.hasError('minlength')) {
+        <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+        }
+        @if (experienceForm.get('titre')?.hasError('maxlength')) {
+        <span class="text-danger text-small">Longueur des caractères supérieur à 250.</span>
+        }
+        }
+    </div>
+    <div class="mb-3">
+        <label for="descriptionexperience" class="form-label">Description</label>
+        <textarea id="descriptionexperience" class="form-control" formControlName="description"></textarea>
+        @if (experienceForm.get('description')?.invalid && (experienceForm.get('description')?.dirty ||
+        experienceForm.get('description')?.touched)) {
+        @if (experienceForm.get('description')?.hasError('required')) {
+        <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+        }
+        @if (experienceForm.get('description')?.hasError('minlength')) {
+        <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+        }
+        }
+    </div>
+    <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-outline-primary" [disabled]="!experienceForm.valid">{{ isAttemp ? 'Oui' :
+            experience ? 'Modifier' : 'Ajouter' }}</button>
+    </div>
+</form>

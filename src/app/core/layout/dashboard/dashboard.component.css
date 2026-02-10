@@ -1,0 +1,71 @@
+/* #dashboardLayoutSpecing {
+    padding: 94px 0px 24px !important;
+} */
+
+#myCustomSideBar {
+    width: 200px;
+    height: calc(100% - 127px);
+    position: fixed;
+    z-index: 6;
+    top: 127px;
+    transition: all 0.3s;
+}
+
+.mySidebarHidde {
+    translate: -200px;
+}
+
+footer {
+    z-index: 2;
+}
+
+/* Sidebar for comfiguation page */
+
+.config-menu {
+    margin-top: 10px;
+    list-style: none;
+    padding: 0px 15px;
+}
+
+.config-submenu {
+    border-radius: 3px;
+    padding: 7px;
+    cursor: pointer;
+    margin-bottom: 2px;
+
+    &:hover {
+        background-color: #161c2d;
+    }
+
+    &:hover a {
+        color: white;
+    }
+}
+
+.config-submenu a {
+    color: black;
+}
+
+.config-submenu:has(.active) {
+    background-color: #161c2d;
+}
+
+.config-menu .active {
+    color: white
+}
+
+.sidebar-submenu .active {
+    color: white !important;
+}
+
+footer {
+    z-index: 6;
+}
+
+@media (max-width: 1024px) {
+    .mySeparator {
+        display: block;
+        width: 1px;
+        height: 56px;
+    }
+}

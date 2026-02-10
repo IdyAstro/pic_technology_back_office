@@ -1,0 +1,61 @@
+@if (showAlert) {
+    @if (!isError) {
+        <div class="alert alert-success" role="alert">
+            <i class="uil uil-check-circle fs-5 align-middle me-1"></i>
+            <strong>Succès ! </strong><span>{{alertMsg}}</span>
+        </div>
+    } @else {
+        <div class="alert alert-danger" role="alert">
+            <i class="uil uil-times-circle fs-5 align-middle me-1"></i>
+            <strong>Erreur ! </strong><span>{{alertMsg}}</span>
+        </div>
+    }
+}
+
+<form [formGroup]="voletForm" (ngSubmit)="submitForm()">
+    <div class="row g-2 g-lg-4 align-items-center">
+        <div class="col-md-1">
+            <label for="titreVolet" class="col-form-label">Titre</label>
+        </div>
+        <div class="col-md-9">
+            <div class="input-group">
+                <input type="text" id="titreVolet" class="form-control" formControlName="titre"
+                    aria-describedby="button-cancel">
+                <button class="btn btn-secondary border-0 btn-sm px-2" type="button" id="button-cancel" (click)="resetForm()"><i
+                        class="uil uil-times fs-5 align-middle"></i></button>
+            </div>
+        </div>
+        <div class="col-md-1">
+            <button type="submit" class="btn btn-outline-primary" [disabled]="!voletForm.valid">{{voletToEdit ? 'Modifier' :
+                'Ajouter'}}</button>
+        </div>
+    </div>
+    @if (voletForm.get('titre')?.invalid && (voletForm.get('titre')?.dirty || voletForm.get('titre')?.touched)) {
+    @if (voletForm.get('titre')?.hasError('required')) {
+    <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+    }
+    @if (voletForm.get('titre')?.hasError('minlength')) {
+    <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+    }
+    @if (voletForm.get('titre')?.hasError('maxlength')) {
+    <span class="text-danger text-small">Longueur des caractères supérieur à 250.</span>
+    }
+    }
+</form>
+
+<h2 class="mt-3">Liste volet</h2>
+
+@for (volet of voletList; track volet.id) {
+    <div class="d-flex justify-content-between border-top border-bottom py-3 align-items-center">
+        <p class="fw-bold m-0">{{volet.titre}}</p>
+        <div class="btn-group">
+            <button type="button" class="btn btn-sm btn-light" [disabled]="volet.id == voletToEdit?.id" (click)="selectVoletToEdit(volet)"><i class="ti ti-pencil mb-0"></i></button>
+            <button type="button" class="btn btn-sm btn-light" [disabled]="volet.id == voletToEdit?.id" (click)="deleteVolet(volet.id!)"><i class="ti ti-trash mb-0"></i></button>
+        </div>
+    </div>
+}@empty {
+    <div style="margin-top: 100px;">
+        <p class="text-center mt-10">Aucun volet trouvée<br>Veuillez en ajouté un !!!</p>
+    </div>
+}
+

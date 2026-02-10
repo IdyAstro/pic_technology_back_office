@@ -1,0 +1,1 @@
+export const DEFAULT_ERROR_MSG: string = "Une erreur est survenue, veuillez verifier votre connexion ou réessayer plus tard";

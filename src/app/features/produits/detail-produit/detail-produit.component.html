@@ -1,0 +1,10 @@
+<div class="d-flex justify-content-center">
+    <div>
+        <img class="photo" [src]="imgSrc" ><br>
+        <a href="{{produit.url}}"><p class="text-center my-0">{{produit.url}}</p></a>
+    </div>
+</div>
+<p class="text-center mt-4"><strong>{{produit.nom}}</strong></p>
+<div class="descDiv">
+    <p [innerHTML]="produit.description"></p>
+</div>

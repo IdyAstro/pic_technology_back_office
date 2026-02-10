@@ -1,0 +1,46 @@
+<!-- Actualité Détails -->
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <!-- Chargement -->
+        <div *ngIf="isLoading" class="text-center p-5">
+          <p class="text-muted">Chargement de l'actualité...</p>
+        </div>
+
+        <!-- Erreur -->
+        <div *ngIf="!isLoading && isError" class="text-center p-5">
+          <p class="text-danger">Impossible de charger l'actualité. Veuillez réessayer plus tard.</p>
+          <button class="btn btn-secondary mt-3" (click)="backToList()">← Retour à la liste</button>
+        </div>
+
+        <!-- Contenu -->
+        <div *ngIf="!isLoading && !isError && actualityDetails" class="card shadow-sm border-0 rounded">
+
+          <!-- Image -->
+          <div *ngIf="actualityDetails.imageUrl" class="overflow-hidden rounded-top" style="height: 400px;">
+            <img [src]="imageLocalUrl + actualityDetails.imageUrl"
+                 class="w-100 h-100"
+                 style="object-fit: cover;"
+                 [alt]="actualityDetails.nom">
+          </div>
+
+          <!-- Contenu -->
+          <div class="card-body p-4">
+            <h3 class="card-title">{{ actualityDetails.nom }}</h3>
+
+            <p class="text-muted mb-2" *ngIf="actualityDetails.publishedAt">
+              Publié le : {{ actualityDetails.publishedAt | date:'dd/MM/yyyy' }}
+            </p>
+
+            <p class="card-text">{{ actualityDetails.content }}</p>
+
+            <button class="btn btn-secondary mt-3" (click)="backToList()">← Retour à la liste</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

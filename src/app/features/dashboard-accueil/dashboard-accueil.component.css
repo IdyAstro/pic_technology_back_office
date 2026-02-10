@@ -1,0 +1,7 @@
+.myCard {
+    background: linear-gradient(to right, #0e6eb6, #87CEEB);
+    border-top-right-radius: 0%;
+    border-bottom-right-radius: 100%;
+    /* height: 150px; */
+
+}

@@ -1,0 +1,80 @@
+@if (showAlert) {
+@if (isAttemp) {
+<div class="alert bg-soft-warning fw-medium " role="alert">
+    <i class="uil uil-exclamation-triangle fs-5 align-middle me-1"></i>
+    {{alertMsg}}
+</div>
+}@else {
+<div class="alert alert-danger" role="alert">
+    <i class="uil uil-times-circle fs-5 align-middle me-1"></i>
+    <strong>Erreur ! </strong><span>{{alertMsg}}</span>
+</div>
+}
+}
+<form [formGroup]="produitForm" (ngSubmit)="submitForm()">
+    <input type="file" accept="image/*" style="display: none;" id="file" (change)="changeFile($event)">
+    <div class="mb-3">
+        @if(imgSrc){
+            <label class="form-label">Photo</label><br>
+            <img class="photo" [src]="imgSrc" (click)="pickImg()">
+        }@else{
+            <div class="photoDiv border-primary d-flex justify-content-center align-items-center" (click)="pickImg()">
+                <div class="text-center">
+                    <p><i class="uil uil-image-upload text-primary fs-4"></i><br>Téléverser une image</p>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="mb-3">
+        <label for="nomProduit" class="form-label">Nom</label>
+        <input type="text" id="nomProduit" class="form-control" formControlName="nom">
+        @if (produitForm.get('nom')?.invalid && (produitForm.get('nom')?.dirty ||
+        produitForm.get('nom')?.touched)) {
+        @if (produitForm.get('nom')?.hasError('required')) {
+        <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+        }
+        @if (produitForm.get('nom')?.hasError('minlength')) {
+        <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+        }
+        @if (produitForm.get('nom')?.hasError('maxlength')) {
+        <span class="text-danger text-small">Longueur des caractères supérieur à 250.</span>
+        }
+        }
+    </div>
+    <div class="mb-3">
+        <label for="nomProduit" class="form-label">Lien du produit</label>
+        <input type="text" id="nomProduit" class="form-control" formControlName="url">
+        @if (produitForm.get('url')?.invalid && (produitForm.get('url')?.dirty ||
+        produitForm.get('url')?.touched)) {
+        @if (produitForm.get('url')?.hasError('required')) {
+        <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+        }
+        @if (produitForm.get('url')?.hasError('minlength')) {
+        <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+        }
+        @if (produitForm.get('url')?.hasError('maxlength')) {
+        <span class="text-danger text-small">Longueur des caractères supérieur à 250.</span>
+        }
+        @if (produitForm.get('url')?.hasError('pattern')) {
+        <span class="text-danger text-small">Format incorrect.</span>
+        }
+        }
+    </div>
+    <div class="mb-3">
+        <label for="descriptionProduit" class="form-label">Description</label>
+        <textarea id="descriptionProduit" class="form-control" formControlName="description"></textarea>
+        @if (produitForm.get('description')?.invalid && (produitForm.get('description')?.dirty ||
+        produitForm.get('description')?.touched)) {
+        @if (produitForm.get('description')?.hasError('required')) {
+        <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+        }
+        @if (produitForm.get('description')?.hasError('minlength')) {
+        <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+        }
+        }
+    </div>
+    <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-outline-primary" [disabled]="!produitForm.valid">{{ isAttemp ? 'Oui' :
+            produit ? 'Modifier' : 'Ajouter' }}</button>
+    </div>
+</form>

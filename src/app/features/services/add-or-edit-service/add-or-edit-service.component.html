@@ -1,0 +1,100 @@
+@if (showAlert) {
+    @if (isAttemp) {
+        <div class="alert bg-soft-warning fw-medium" role="alert">
+            <i class="uil uil-exclamation-triangle fs-5 align-middle me-1"></i>
+            {{alertMsg}}
+        </div>
+    }@else {
+        <div class="alert alert-danger" role="alert">
+            <i class="uil uil-times-circle fs-5 align-middle me-1"></i>
+            <strong>Erreur ! </strong><span>{{alertMsg}}</span>
+        </div>
+    }
+}
+<form [formGroup]="servicesForm" (ngSubmit)="submitForm()">
+    <div class="mb-3">
+        <label for="voletCategorie" class="form-label">Volet</label>
+        <select id="voletCategorie" class="form-select form-control" formControlName="volet" [compareWith]="compareCategorie" (change)="refreshCategorieList(servicesForm.get('volet')?.value)">
+            <option [ngValue]="null">--- Sélectionnez un volet ---</option>
+            @for (volet of voletList; track volet?.id) {
+            <option [ngValue]="volet">{{volet?.titre}}</option>
+            }
+        </select>
+        @if (servicesForm.get('volet')?.invalid && (servicesForm.get('volet')?.dirty ||
+        servicesForm.get('volet')?.touched)) {
+        @if (servicesForm.get('volet')?.hasError('required')) {
+        <span class="text-danger text-small">Veuillez sélectionner un volet.</span>
+        }
+        }
+    </div>
+    <div class="mb-3">
+        <label for="voletCategorie" class="form-label">Catégorie</label>
+        <select id="voletCategorie" class="form-select form-control" formControlName="categorie" [compareWith]="compareCategorie">
+            <option [ngValue]="null">--- Sélectionnez une catégorie ---</option>
+            @for (categorie of categorieList; track categorie.id) {
+            <option [ngValue]="categorie">{{categorie.titre}}</option>
+            }
+        </select>
+        @if (servicesForm.get('categorie')?.invalid && (servicesForm.get('categorie')?.dirty ||
+        servicesForm.get('categorie')?.touched)) {
+        @if (servicesForm.get('categorie')?.hasError('required')) {
+        <span class="text-danger text-small">Veuillez sélectionner une catégorie.</span>
+        }
+        }
+    </div>
+    <div class="mb-3">
+        <label for="titreCategorie" class="form-label">Nom</label>
+        <input type="text" id="titreCategorie" class="form-control" formControlName="nom">
+        @if (servicesForm.get('nom')?.invalid && (servicesForm.get('nom')?.dirty ||
+        servicesForm.get('nom')?.touched)) {
+        @if (servicesForm.get('nom')?.hasError('required')) {
+        <span class="text-danger text-small">Veuillez renseigner le champ.</span>
+        }
+        @if (servicesForm.get('nom')?.hasError('minlength')) {
+        <span class="text-danger text-small">Longueur des caractères inférieur à 3.</span>
+        }
+        @if (servicesForm.get('nom')?.hasError('maxlength')) {
+        <span class="text-danger text-small">Longueur des caractères supérieur à 250.</span>
+        }
+        }
+    </div>
+
+            <div class="mb-3">
+            <label for="photoFile" class="form-label">Choisir une image</label>
+            <input
+                type="file"
+                id="photoFile"
+                class="form-control"
+                (change)="onFileSelected($event)"
+                accept="image/*"
+            >
+            <div *ngIf="fileError" class="text-danger text-small">
+                {{ fileError }}
+            </div>
+            </div>
+
+            <div class="mb-3 text-center" *ngIf="previewUrl">
+            <img
+                [src]="previewUrl"
+                alt="Aperçu du service"
+                class="img-thumbnail"
+                style="max-height: 150px"
+            >
+            </div>
+
+
+
+<!-- Aperçu de l'image sélectionnée -->
+<div class="mb-3 text-center" *ngIf="previewUrl">
+    <img
+        [src]="previewUrl"
+        alt="Aperçu du service"
+        class="img-thumbnail"
+        style="max-height: 150px"
+    >
+</div>
+
+    <div class="d-flex justify-content-end">
+        <button type="submit" class="btn btn-outline-primary" [disabled]="!servicesForm.valid">{{ isAttemp ? 'Oui' : services ? 'Modifier' : 'Ajouter' }}</button>
+    </div>
+</form>

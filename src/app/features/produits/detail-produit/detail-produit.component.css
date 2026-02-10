@@ -1,0 +1,12 @@
+.photo {
+    height: 100px;
+    width: auto;
+    border-radius: 3px;
+}
+
+.descDiv {
+    padding: 7px;
+    background-color: rgba(14, 110, 182, 0.10);
+    border-radius: 3px;
+    white-space: pre-wrap;
+}

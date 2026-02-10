@@ -1,0 +1,43 @@
+<!-- Équipe Détails -->
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <!-- Chargement -->
+        <div *ngIf="isLoading" class="text-center p-5">
+          <p class="text-muted">Chargement du membre...</p>
+        </div>
+
+        <!-- Erreur -->
+        <div *ngIf="!isLoading && isError" class="text-center p-5">
+          <p class="text-danger">Impossible de charger le membre. Veuillez réessayer plus tard.</p>
+          <button class="btn btn-secondary mt-3" (click)="backToList()">← Retour à la liste</button>
+        </div>
+
+        <!-- Contenu -->
+        <div *ngIf="!isLoading && !isError && equipeDetails" class="card shadow-sm border-0 rounded">
+
+          <!-- Photo -->
+          <div *ngIf="equipeDetails.photo" class="overflow-hidden rounded-top" style="height: 400px;">
+            <img [src]="imageLocalUrl + equipeDetails.photo"
+                 class="w-100 h-100"
+                 style="object-fit: cover;"
+                 [alt]="equipeDetails.nom">
+          </div>
+
+          <!-- Contenu -->
+          <div class="card-body p-4">
+            <h3 class="card-title">{{ equipeDetails.nom }}</h3>
+            <h5 class="text-primary mb-2">{{ equipeDetails.poste }}</h5>
+
+            <p class="card-text">{{ equipeDetails.description }}</p>
+
+            <button class="btn btn-secondary mt-3" (click)="backToList()">← Retour à la liste</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

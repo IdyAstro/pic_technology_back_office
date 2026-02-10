@@ -1,0 +1,120 @@
+<div class="container-fluid">
+  <div class="layout-specing">
+
+    <!-- Alertes -->
+    @if (showAlert) {
+      @if (!isError) {
+        <div class="alert alert-success" role="alert">
+          <i class="uil uil-check-circle fs-5 align-middle me-1"></i>
+          <strong>Succès ! </strong><span>{{ alertMsg }}</span>
+        </div>
+      } @else {
+        <div class="alert alert-danger" role="alert">
+          <i class="uil uil-times-circle fs-5 align-middle me-1"></i>
+          <strong>Erreur ! </strong><span>{{ alertMsg }}</span>
+        </div>
+      }
+    }
+
+    <!-- Titre + bouton ajouter -->
+    <div class="d-flex justify-content-between mt-3">
+      <h2>Notre équipe</h2>
+      <div>
+        <button class="btn btn-primary rounded-pill" (click)="goToAdd()">
+          <i class="uil uil-plus me-2"></i>Ajouter un membre
+        </button>
+      </div>
+    </div>
+
+    <!-- TABLEAU -->
+    @if (equipeList.length > 0) {
+
+      <div class="card mt-3">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-center">
+              <thead>
+                <tr>
+                  <th scope="col">Photo</th>
+                  <th scope="col">Nom</th>
+                  <th scope="col">Poste</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Ajouté le</th>
+                  <th class="text-end" scope="col">Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                @for (equipe of equipeList; track equipe.id) {
+
+                  <tr>
+                    <!-- PHOTO -->
+                    <td>
+                      @if (equipe.photo) {
+                        <img [src]="imageLocalUrl + equipe.photo"
+                             alt="Photo équipe"
+                             style="height: 60px; width: 60px; object-fit: cover; border-radius: 8px;">
+                      } @else {
+                        <span class="text-muted">Aucune</span>
+                      }
+                    </td>
+
+                    <!-- NOM -->
+                    <td>{{ equipe.nom }}</td>
+
+                    <!-- POSTE -->
+                    <td>{{ equipe.poste }}</td>
+
+                    <!-- DESCRIPTION RACCOURCIE -->
+                    <td>{{ equipe.description | slice:0:70 }}...</td>
+
+                    <!-- DATE -->
+                    <td>{{ equipe.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+
+                    <!-- ACTIONS -->
+                    <td class="text-end">
+                      <div class="btn-group">
+
+                        <button type="button"
+                                class="btn btn-sm btn-info"
+                                (click)="goToDetails(equipe)">
+                          <i class="ti ti-eye mb-0"></i>
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-sm btn-warning"
+                                (click)="goToEdit(equipe)">
+                          <i class="ti ti-pencil mb-0"></i>
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-sm btn-danger"
+                                (click)="deleteEquipe(equipe.id!)">
+                          <i class="ti ti-trash mb-0"></i>
+                        </button>
+
+                      </div>
+                    </td>
+                  </tr>
+
+                }
+              </tbody>
+
+            </table>
+          </div>
+        </div>
+      </div>
+
+    } @else {
+
+      <!-- Aucun résultat -->
+      <div style="margin-top: 100px;">
+        <p class="text-center mt-10">
+          Aucun membre trouvé<br>Veuillez en ajouter un !!!
+        </p>
+      </div>
+
+    }
+
+  </div>
+</div>

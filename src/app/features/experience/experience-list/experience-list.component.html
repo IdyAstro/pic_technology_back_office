@@ -1,0 +1,68 @@
+<div class="container-fluid">
+    <div class="layout-specing">
+        @if (showAlert) {
+            @if (!isError) {
+                <div class="alert alert-success" role="alert">
+                    <i class="uil uil-check-circle fs-5 align-middle me-1"></i>
+                    <strong>Succès ! </strong><span>{{alertMsg}}</span>
+                </div>
+            } @else {
+                <div class="alert alert-danger" role="alert">
+                    <i class="uil uil-times-circle fs-5 align-middle me-1"></i>
+                    <strong>Erreur ! </strong><span>{{alertMsg}}</span>
+                </div>
+            }
+        }
+
+        <div class="d-flex justify-content-between mt-3">
+            <h2>Liste experiences</h2>
+            <div>
+                <button class="btn btn-primary rounded-pill" (click)="openAddOrEditModal()"><i
+                        class="uil uil-plus me-2"></i>Ajouter</button>
+            </div>
+        </div>
+
+        @if(experienceList.length > 0){
+        <div class="card mt-3">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-center">
+                        <thead>
+                            <tr>
+                                <th scope="col">Titre</th>
+                                <th scope="col">Description</th>
+                                <th class="text-end" scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (experience of experienceList; track experience.id) {
+                                <tr>
+                                    <td>{{experience.titre}}</td>
+                                    <td>{{experience.description | slice:0:100}}...</td>
+                                    <td class="text-end">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-sm btn-info"
+                                                (click)="openDetailModal(experience)"><i
+                                                    class="ti ti-eye mb-0"></i></button>
+                                            <button type="button" class="btn btn-sm btn-warning"
+                                                (click)="openAddOrEditModal(experience)"><i
+                                                    class="ti ti-pencil mb-0"></i></button>
+                                            <button type="button" class="btn btn-sm btn-danger"
+                                                (click)="deleteServices(experience.id!)"><i
+                                                    class="ti ti-trash mb-0"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        }@else{
+            <div style="margin-top: 100px;">
+                <p class="text-center mt-10">Aucune expérience trouvé<br>Veuillez en ajouté une !!!</p>
+            </div>
+        }
+    </div>
+</div>

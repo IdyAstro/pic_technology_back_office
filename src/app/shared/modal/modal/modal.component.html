@@ -1,0 +1,27 @@
+<div class="modal fade" id="myCustomModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="myCustomModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-{{size ?? 'sm'}} modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            @if(type == 'modal'){
+            <div class="modal-header">
+                <h5 class="modal-title" id="myCustomModalLabel">{{ title }}</h5>
+                <span id="my-modal-close" class="modal-close" data-bs-dismiss="modal" (click)="close()">✕</span>
+            </div>
+            }
+            <div class="modal-body">
+                @if(type == 'confirm'){
+                    <div class="my-modal-header">
+                        <span><i class="uil uil-exclamation-triangle me-2 text-warning"></i> Attention</span>
+                        <span id="my-modal-close" class="modal-close" data-bs-dismiss="modal" (click)="close()">✕</span>
+                    </div>
+                    <p style="text-align: center;">{{message}}</p>
+                    <div class="my-modal-footer">
+                        <button type="button" class="btn btn-{{cancelBtnColor ?? 'secondary'}} btn-sm me-3" data-bs-dismiss="modal" (click)="close()">{{cancelText ?? 'Non'}}</button>
+                        <button type="button" class="btn btn-{{confirmBtnColor ?? 'primary'}} btn-sm" data-bs-dismiss="modal" (click)="close('confirm')">{{confirmText ?? 'Oui'}}</button>
+                    </div>
+                }
+                <ng-container #modalContent></ng-container>
+            </div>
+        </div>
+    </div>
+</div>
